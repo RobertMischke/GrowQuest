@@ -1,0 +1,74 @@
+[
+  {
+    "id": "extra-media-time",
+    "title": "15 Min. Medienzeit",
+    "description": "Du kannst 15 Minuten extra Medienzeit einlösen.",
+    "costPoints": 50,
+    "icon": "📺",
+    "isAvailable": true,
+    "category": "media"
+  },
+  {
+    "id": "favorite-snack",
+    "title": "Lieblingssnack",
+    "description": "Du darfst dir einen Snack aussuchen!",
+    "costPoints": 30,
+    "icon": "🍪",
+    "isAvailable": true,
+    "category": "food"
+  },
+  {
+    "id": "play-together",
+    "title": "Gemeinsames Spiel",
+    "description": "Mama oder Papa spielen ein Spiel mit dir.",
+    "costPoints": 40,
+    "icon": "🎲",
+    "isAvailable": true,
+    "category": "family"
+  },
+  {
+    "id": "late-bedtime",
+    "title": "Später ins Bett",
+    "description": "Am Wochenende 30 Minuten länger aufbleiben.",
+    "costPoints": 60,
+    "icon": "🌜",
+    "isAvailable": true,
+    "category": "home"
+  },
+  {
+    "id": "surprise",
+    "title": "Kleine Überraschung",
+    "description": "Lass dich überraschen!",
+    "costPoints": 80,
+    "icon": "🎁",
+    "isAvailable": true,
+    "category": "special"
+  },
+  {
+    "id": "ice-cream",
+    "title": "Eis aussuchen",
+    "description": "Du darfst dir ein Eis aussuchen!",
+    "costPoints": 45,
+    "icon": "🍦",
+    "isAvailable": true,
+    "category": "food"
+  },
+  {
+    "id": "movie-night",
+    "title": "Filmabend",
+    "description": "Such dir einen Film aus für den Familienabend.",
+    "costPoints": 70,
+    "icon": "🎬",
+    "isAvailable": true,
+    "category": "family"
+  },
+  {
+    "id": "sticker",
+    "title": "Sticker-Belohnung",
+    "description": "Du bekommst einen besonderen Sticker!",
+    "costPoints": 20,
+    "icon": "⭐",
+    "isAvailable": true,
+    "category": "special"
+  }
+]

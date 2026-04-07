@@ -1,0 +1,43 @@
+[
+  {
+    "id": "school-start",
+    "title": "Schule",
+    "description": "Unterricht beginnt",
+    "startTime": "08:00",
+    "endTime": "13:00",
+    "type": "school",
+    "icon": "🏫",
+    "linkedRoutineId": "leave-home",
+    "date": "2026-04-07"
+  },
+  {
+    "id": "swimming",
+    "title": "Schwimmkurs",
+    "description": "Schwimmtraining im Hallenbad",
+    "startTime": "15:00",
+    "endTime": "16:00",
+    "type": "sport",
+    "icon": "🏊",
+    "date": "2026-04-07"
+  },
+  {
+    "id": "dentist",
+    "title": "Zahnarzt",
+    "description": "Kontrolltermin",
+    "startTime": "10:00",
+    "endTime": "10:30",
+    "type": "doctor",
+    "icon": "🦷",
+    "date": "2026-04-08"
+  },
+  {
+    "id": "playdate",
+    "title": "Spielverabredung",
+    "description": "Bei Max spielen",
+    "startTime": "14:00",
+    "endTime": "16:00",
+    "type": "leisure",
+    "icon": "🎮",
+    "date": "2026-04-09"
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "leave-home",
+    "title": "Losgehen",
+    "description": "Alles fertig machen, damit du ruhig und pünktlich losgehen kannst.",
+    "icon": "🎒",
+    "color": "#4F46E5",
+    "estimatedDurationMinutes": 10,
+    "rewardPoints": 15,
+    "scheduledTime": "07:15",
+    "steps": [
+      {
+        "id": "get-dressed",
+        "title": "Anziehen",
+        "description": "Zieh dich komplett an.",
+        "isOptional": false,
+        "checkText": "Angezogen!"
+      },
+      {
+        "id": "pack-bag",
+        "title": "Ranzen prüfen",
+        "description": "Ist alles im Ranzen drin?",
+        "isOptional": false,
+        "checkText": "Alles drin!"
+      },
+      {
+        "id": "put-on-shoes",
+        "title": "Schuhe anziehen",
+        "description": "Zieh deine Schuhe an.",
+        "isOptional": false,
+        "checkText": "Fertig!"
+      },
+      {
+        "id": "grab-jacket",
+        "title": "Jacke nehmen",
+        "description": "Ist es kalt? Dann Jacke nicht vergessen!",
+        "isOptional": true,
+        "checkText": "Hab sie!"
+      }
+    ]
+  },
+  {
+    "id": "study-time",
+    "title": "Lernen",
+    "description": "Zeit für die Hausaufgaben und zum Üben.",
+    "icon": "📚",
+    "color": "#059669",
+    "estimatedDurationMinutes": 30,
+    "rewardPoints": 25,
+    "scheduledTime": "16:00",
+    "steps": [
+      {
+        "id": "prepare-desk",
+        "title": "Schreibtisch aufräumen",
+        "description": "Mach deinen Platz frei, damit du gut arbeiten kannst.",
+        "isOptional": false,
+        "checkText": "Aufgeräumt!"
+      },
+      {
+        "id": "get-materials",
+        "title": "Materialien rausholen",
+        "description": "Hol alles raus, was du heute brauchst.",
+        "isOptional": false,
+        "checkText": "Liegt bereit!"
+      },
+      {
+        "id": "do-homework",
+        "title": "Hausaufgaben machen",
+        "description": "Arbeite deine Aufgaben durch. Du schaffst das!",
+        "isOptional": false,
+        "estimatedDurationSeconds": 1200,
+        "checkText": "Geschafft!"
+      },
+      {
+        "id": "tidy-up",
+        "title": "Aufräumen",
+        "description": "Räum alles wieder ordentlich weg.",
+        "isOptional": false,
+        "checkText": "Alles weg!"
+      }
+    ]
+  },
+  {
+    "id": "bedtime",
+    "title": "Schlafengehen",
+    "description": "Zeit, sich bettfertig zu machen. Morgen wird ein guter Tag!",
+    "icon": "🌙",
+    "color": "#7C3AED",
+    "estimatedDurationMinutes": 15,
+    "rewardPoints": 20,
+    "scheduledTime": "20:00",
+    "steps": [
+      {
+        "id": "pajamas",
+        "title": "Schlafanzug anziehen",
+        "description": "Zieh deinen Schlafanzug an.",
+        "isOptional": false,
+        "checkText": "Angezogen!"
+      },
+      {
+        "id": "brush-teeth-evening",
+        "title": "Zähne putzen",
+        "description": "Putze deine Zähne gründlich – mindestens 2 Minuten!",
+        "isOptional": false,
+        "estimatedDurationSeconds": 120,
+        "checkText": "Sauber!"
+      },
+      {
+        "id": "go-to-toilet",
+        "title": "Auf die Toilette gehen",
+        "description": "Geh nochmal auf die Toilette.",
+        "isOptional": false,
+        "checkText": "Erledigt!"
+      },
+      {
+        "id": "read-book",
+        "title": "Vorlesen / Lesen",
+        "description": "Lies noch ein bisschen oder lass dir vorlesen.",
+        "isOptional": true,
+        "estimatedDurationSeconds": 600,
+        "checkText": "Gelesen!"
+      },
+      {
+        "id": "lights-out",
+        "title": "Licht aus",
+        "description": "Gute Nacht! Schlaf gut. 💤",
+        "isOptional": false,
+        "checkText": "Gute Nacht!"
+      }
+    ]
+  },
+  {
+    "id": "brush-teeth-morning",
+    "title": "Zähneputzen morgens",
+    "description": "Zähne putzen, damit sie gesund bleiben!",
+    "icon": "🪥",
+    "color": "#0891B2",
+    "estimatedDurationMinutes": 5,
+    "rewardPoints": 10,
+    "scheduledTime": "07:00",
+    "steps": [
+      {
+        "id": "get-toothbrush",
+        "title": "Zahnbürste nehmen",
+        "description": "Nimm deine Zahnbürste und mach Zahnpasta drauf.",
+        "isOptional": false,
+        "checkText": "Bereit!"
+      },
+      {
+        "id": "brush-upper",
+        "title": "Oben putzen",
+        "description": "Putze die oberen Zähne gründlich.",
+        "isOptional": false,
+        "estimatedDurationSeconds": 60,
+        "checkText": "Oben sauber!"
+      },
+      {
+        "id": "brush-lower",
+        "title": "Unten putzen",
+        "description": "Putze die unteren Zähne gründlich.",
+        "isOptional": false,
+        "estimatedDurationSeconds": 60,
+        "checkText": "Unten sauber!"
+      },
+      {
+        "id": "rinse",
+        "title": "Ausspülen",
+        "description": "Spül deinen Mund aus und mach die Zahnbürste sauber.",
+        "isOptional": false,
+        "checkText": "Fertig!"
+      }
+    ]
+  },
+  {
+    "id": "pack-school-bag",
+    "title": "Schulranzen packen",
+    "description": "Alles einpacken für morgen.",
+    "icon": "🎒",
+    "color": "#DC2626",
+    "estimatedDurationMinutes": 10,
+    "rewardPoints": 15,
+    "scheduledTime": "19:00",
+    "steps": [
+      {
+        "id": "check-timetable",
+        "title": "Stundenplan checken",
+        "description": "Schau nach, welche Fächer du morgen hast.",
+        "isOptional": false,
+        "checkText": "Gecheckt!"
+      },
+      {
+        "id": "pack-books",
+        "title": "Bücher und Hefte einpacken",
+        "description": "Pack alle Bücher und Hefte ein, die du brauchst.",
+        "isOptional": false,
+        "checkText": "Eingepackt!"
+      },
+      {
+        "id": "pack-pencil-case",
+        "title": "Mäppchen prüfen",
+        "description": "Sind alle Stifte da? Spitzer? Radiergummi?",
+        "isOptional": false,
+        "checkText": "Alles da!"
+      },
+      {
+        "id": "pack-extras",
+        "title": "Extras einpacken",
+        "description": "Sportsachen? Brotdose? Trinkflasche?",
+        "isOptional": false,
+        "checkText": "Drin!"
+      }
+    ]
+  }
+]
