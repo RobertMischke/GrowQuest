@@ -71,17 +71,38 @@ import { Routine, RoutineStep } from '../../core/models';
               </div>
             </main>
 
-            <!-- Completed steps ticker -->
-            @if (completedSteps().length) {
-              <div class="completed-steps" aria-label="Erledigte Schritte">
-                @for (done of completedSteps(); track done.id) {
-                  <div class="done-step">
-                    <span class="done-check">✓</span>
-                    <span>{{ done.title }}</span>
-                  </div>
-                }
-              </div>
-            }
+            <!-- Collapsible step overview -->
+            <div class="step-overview">
+              <button class="overview-toggle" (click)="overviewOpen.set(!overviewOpen())"
+                      [attr.aria-expanded]="overviewOpen()">
+                <span>{{ overviewOpen() ? 'Schritte ausblenden ▲' : 'Alle Schritte anzeigen ▼' }}</span>
+              </button>
+
+              @if (overviewOpen()) {
+                <ol class="overview-list" role="list">
+                  @for (step of r.steps; track step.id; let i = $index) {
+                    <li class="overview-item"
+                        [class.is-done]="completedStepIds().includes(step.id)"
+                        [class.is-current]="i === stepIndex()"
+                        [class.is-upcoming]="i > stepIndex() && !completedStepIds().includes(step.id)">
+                      <span class="overview-marker">
+                        @if (completedStepIds().includes(step.id)) {
+                          <span class="marker-done">✓</span>
+                        } @else if (i === stepIndex()) {
+                          <span class="marker-current" [style.background]="r.color">{{ i + 1 }}</span>
+                        } @else {
+                          <span class="marker-upcoming">{{ i + 1 }}</span>
+                        }
+                      </span>
+                      <span class="overview-title">{{ step.title }}</span>
+                      @if (step.isOptional) {
+                        <span class="overview-optional">optional</span>
+                      }
+                    </li>
+                  }
+                </ol>
+              }
+            </div>
           }
         }
       </div>
@@ -182,25 +203,97 @@ import { Routine, RoutineStep } from '../../core/models';
       margin-top: 1rem;
     }
 
-    .completed-steps {
+    /* Step overview */
+    .step-overview {
       margin-top: auto;
       padding-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      justify-content: center;
+      width: 100%;
+      max-width: 24rem;
+      align-self: center;
     }
-    .done-step {
+    .overview-toggle {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      font-size: 0.8rem;
+      justify-content: center;
+      width: 100%;
+      background: none;
+      border: none;
       color: var(--text-secondary);
-      background: var(--surface);
-      padding: 0.2rem 0.6rem;
-      border-radius: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      &:hover { color: var(--text); }
     }
-    .done-check { color: var(--success); font-weight: 700; }
+    .overview-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .overview-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      background: var(--surface);
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+
+      &.is-done { opacity: 0.5; }
+      &.is-current {
+        background: var(--primary-light);
+        font-weight: 600;
+      }
+      &.is-upcoming { opacity: 0.7; }
+    }
+    .overview-marker {
+      flex-shrink: 0;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .marker-done {
+      color: var(--success);
+      font-size: 1rem;
+    }
+    .marker-current {
+      color: white;
+      border-radius: 50%;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .marker-upcoming {
+      color: var(--text-secondary);
+      background: var(--bg);
+      border-radius: 50%;
+      width: 1.6rem;
+      height: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .overview-title { flex: 1; }
+    .overview-optional {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.5rem;
+    }
 
     /* Celebration */
     .celebration {
@@ -261,6 +354,7 @@ export class RoutineRunComponent {
   readonly stepIndex = signal(0);
   readonly completedStepIds = signal<string[]>([]);
   readonly isComplete = signal(false);
+  readonly overviewOpen = signal(false);
 
   readonly currentStepNum = computed(() => this.stepIndex() + 1);
   readonly currentStep = computed(() => {
